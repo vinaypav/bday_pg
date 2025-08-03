@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎉 Cute Birthday Site 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Comic+Neue:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background: linear-gradient(to top right, #fff0f5, #ffd1dc);
+      font-family: 'Comic Neue', cursive;
+      margin: 0;
+      padding: 0;
+      color: #d500f9;
+      overflow-x: hidden;
+      position: relative;
+      transition: background 0.4s;
+    }
+
+    body.dark {
+      background: linear-gradient(to bottom right, #1a1a2e, #2c003e);
+      color: #ffb6c1;
+    }
+
+    #startScreen {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #fff0f5;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #startScreen button {
+      background: #ff90c2;
+      border: none;
+      padding: 16px 32px;
+      font-size: 1.3rem;
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    #startScreen button:hover {
+      background: #ff6ca1;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 4rem;
+      margin: 40px 0 10px;
+      color: #ff1493;
+      text-align: center;
+      text-shadow: 2px 2px #fff0f5;
+    }
+
+    #countdownTimer {
+      text-align: center;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .section {
+      background: rgba(255, 245, 251, 0.95);
+      margin: 40px auto;
+      padding: 30px;
+      width: 90%;
+      max-width: 800px;
+      border-radius: 30px;
+      box-shadow: 0 10px 25px rgba(255, 0, 255, 0.15);
+    }
+
+    button {
+      background: #ff90c2;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      color: white;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #ff6ca1;
+    }
+
+    #gifMessage {
+      font-size: 1.5rem;
+      margin: 20px;
+      color: #ff69b4;
+      text-align: center;
+      min-height: 50px;
+    }
+
+    #cakePopup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff0f5;
+      padding: 60px 40px;
+      border-radius: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      z-index: 10000;
+    }
+
+    #cakePopup img {
+      width: 300px;
+      height: auto;
+      margin-bottom: 20px;
+    }
+
+    #cakePopupClose {
+      background: #ff69b4;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+    }
+
+    #cakePopupClose:hover {
+      background: #ff1493;
+    }
+
+    .confetti {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px; height: 6px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #fff, 0 0 10px #f0f;
+      animation: sparkle 1s ease-out infinite;
+      z-index: 9999;
+    }
+
+    @keyframes sparkle {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0; transform: scale(2); }
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 40px; height: 50px;
+      background: pink;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: rise 15s linear infinite;
+      z-index: 1;
+      filter: drop-shadow(0 0 5px #ff69b4);
+    }
+
+    .balloon:nth-child(1) { left: 10%; animation-delay: 0s; background: #ff9de2; }
+    .balloon:nth-child(2) { left: 25%; animation-delay: 5s; background: #ff6ea1; }
+    .balloon:nth-child(3) { left: 40%; animation-delay: 2s; background: #ffb6c1; }
+    .balloon:nth-child(4) { left: 60%; animation-delay: 6s; background: #ff6ca1; }
+    .balloon:nth-child(5) { left: 80%; animation-delay: 3s; background: #ff90c2; }
+
+    @keyframes rise {
+      0% { transform: translateY(0); opacity: 1;}
+      90% { opacity: 1;}
+      100% { transform: translateY(-120vh); opacity: 0;}
+    }
+
+    .balloon-wish {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.2rem;
+      background: #ff69b4;
+      padding: 12px 28px;
+      border-radius: 40px;
+      animation: floatUp 6s ease-in forwards;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      pointer-events: none;
+      z-index: 10001;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateX(-50%) translateY(0); opacity: 1; }
+      100% { transform: translateX(-50%) translateY(-100vh); opacity: 0; }
+    }
+
+    #cakeBuilder {
+      max-width: 200px;
+      margin: 20px auto 40px;
+      text-align: center;
+    }
+
+    #cakeBuilder .cake-layer {
+      width: 120px;
+      height: 30px;
+      margin: 2px auto;
+      border-radius: 10px;
+      box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+    .choco { background: #8b4513; }
+    .cream { background: #fffdd0; }
+    .straw { background: #ff69b4; }
+
+    #cakeOptions button {
+      margin: 5px;
+      font-size: 1rem;
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      background: #ff90c2;
+      color: white;
+      transition: background 0.3s ease;
+    }
+
+    #cakeOptions button:hover {
+      background: #ff6ca1;
+    }
+
+    #nightToggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff90c2;
+      border: none;
+      font-size: 1.5rem;
+      padding: 12px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 9999;
+      box-shadow: 0 4px 10px rgba(255, 0, 255, 0.5);
+    }
+
+  </style>
+</head>
+<body>
+
+  <audio id="birthdayMusic" preload="auto">
+    <source src="vinay.mp3" type="audio/mp3" />
+    Your browser does not support the audio element.
+  </audio>
+
+  <div id="startScreen">
+    <h2 style="font-family:'Pacifico'; font-size:2.5rem; color:#d500f9;">🎂 Ready for a Surprise? 🎉</h2>
+    <button id="startButton">Start Celebration 🎈</button>
+  </div>
+
+  <h1>🎂 Happy Birthday Golu! 🎉</h1>
+  <div id="countdownTimer">Loading countdown...</div>
+  <div id="gifMessage"></div>
+
+  <div id="balloonContainer">
+    <!-- Balloons will be injected here -->
+  </div>
+
+  <div id="cakePopup" aria-modal="true" role="dialog" aria-labelledby="cakeTitle" aria-describedby="cakeDesc">
+    <img src="https://images.unsplash.com/photo-1517427294546-5aa121f68e8a?w=600&auto=format&fit=crop&q=60" alt="Chocolate Cake" />
+    <p id="cakeDesc">🎂 Enjoy your delicious cake! 💖</p>
+    <button id="cakePopupClose">Close</button>
+  </div>
+
+  <div class="section">
+    <h3>📬 A Special Birthday Message</h3>
+    <p style="font-size: 1.2rem; color: #d81b60">
+    	🎈🌼 <strong>HAPPY BIRTHDAY, Golu !!</strong> 🌼🎈<br><br>
+
+Today isn’t just a day — it’s a whole event. The sun’s out (probably), the vibes are immaculate, and somewhere in the distance, a cupcake just spontaneously lit a candle in your honor.<br><br>
+
+You’re one of those people who make everything better just by showing up — like the human version of extra fries in the bag 🍟, or when your song comes on shuffle at exactly the right moment. You're a mood. A vibe. A whole season of feel-good energy wrapped up in one dangerously cute package.<br><br>
+
+I hope you laugh so much today your face hurts. I hope you get spoiled with your favorite things. And I hope every tiny good thing in the universe decides to show up just for you — because if anyone deserves that kind of day, it's you.<br><br>
+
+💛 You are:<br><br>
+
+1 part mischief<br>
+1 part brilliance<br>
+1 part adorable chaos<br>
+and 97 parts heart-meltingly sweet<br><br>
+
+(Yes, that adds up. Don’t check the math (hissab nhi krna) )<br><br>
+
+I still can't decide what's more impressive — your smile, your brain, your sense of humor, or the fact that you can send one text and completely derail my day in the best way possible (Rail toh bana dete ho meri )😵‍💫📱<br><br>
+
+So here’s a virtual toast 🥂 to you:<br>
+To the way you light up rooms,<br>
+to all your weird and wonderful quirks,<br>
+to your laugh (which is a national treasure tbh and our recursive laugh jisko sunke aap bhi has padhtee),<br>
+and to all the amazing things waiting for you this year.<br><br>
+
+Tbh bottt kuch kahyengee hum jo apko pasandh that you like-<br><br>
+
+Mithas, Nathus , Madan , Bikanerwala , Hira , Veerji ki chaap , Dosa Palace ka dosa , Dhaba 99 ka paneer, Gola sizzler, Krishna Sagar, Kake da hotel,<br>
+fer ofc you introduced me to tiramisu - Cheese Cake and Co, Baking Go, Handi, Chawlas, Rolls (you don’t eat much but ik you will prefer Rolls King baap of roll),<br>
+McD, Muskaan ka burger, and just to point out humari Donalds pastery reh rhi hai abhi bhi — we will go soon.....<br><br>
+
+And tbh yeh saal kaafi theek rhaa hai ... haste kheltee hi nikla if I talk from last August... everything has grown and theek hai life is a sinewave so ageey bhi sab bdia hojana..<br>
+Bilkul tnsn nhi leni Golu ..... Shahrukh Khan styleee (Main hoon naa....)<br><br>
+
+Once again <strong>Happy 24 Golu Molu</strong> 🎂<br><br>
+
+Tbh agar yeh site private domain pr host kr pata toh bottt kuch dalataa isme ukkk ...lol....<br><br>
+
+— <em>The person who is definitely not blushing while writing this</em> 😳
+
+    </p>
+  </div>
+
+  <div class="section">
+    <h3>🎁 A Little Surprise</h3>
+    <p>Click the button below for a sweet surprise!</p>
+    <button id="showCakeBtn">🎂 Show Cake</button>
+  </div>
+
+  <div class="section" id="cakeBuilderSection">
+    <h3>🍰 Create Your Cake</h3>
+    <div id="cakeOptions">
+      <button data-layer="choco">Chocolate Layer</button>
+      <button data-layer="cream">Cream Layer</button>
+      <button data-layer="straw">Strawberry Layer</button>
+      <button id="clearCake">Clear Cake</button>
+    </div>
+    <div id="cakeBuilder"></div>
+  </div>
+
+  <div class="section">
+    <h3>🎈 Send Your Birthday Wish</h3>
+    <textarea id="wishInput" rows="3" style="width: 100%; border-radius: 20px; padding: 10px; font-size: 1rem;"></textarea>
+    <button id="sendWishBtn">Send Wish</button>
+  </div>
+
+  <canvas class="confetti"></canvas>
+
+  <button id="nightToggle" title="Toggle Night Mode">🌙</button>
+
+  <script>
+    // Variables
+    const music = document.getElementById('birthdayMusic');
+    const startScreen = document.getElementById('startScreen');
+    const startButton = document.getElementById('startButton');
+    const gifMessage = document.getElementById('gifMessage');
+    const cakePopup = document.getElementById('cakePopup');
+    const cakePopupClose = document.getElementById('cakePopupClose');
+    const showCakeBtn = document.getElementById('showCakeBtn');
+    const balloonContainer = document.getElementById('balloonContainer');
+    const wishInput = document.getElementById('wishInput');
+    const sendWishBtn = document.getElementById('sendWishBtn');
+    const cakeBuilder = document.getElementById('cakeBuilder');
+    const cakeOptions = document.getElementById('cakeOptions');
+    const clearCakeBtn = document.getElementById('clearCake');
+    const countdownTimer = document.getElementById('countdownTimer');
+    const nightToggle = document.getElementById('nightToggle');
+    let musicPlayCount = 0;
+    let confettiCanvas = document.querySelector('.confetti');
+    let confettiCtx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiAnimationId;
+
+    // Birthday date (set your birthday here - example: today 10PM)
+    // Use local time, e.g. August 3, 2025, 22:00:00
+    const birthdayDate = new Date();
+    birthdayDate.setHours(24, 0, 0, 0); // 10 PM today
+
+    // Start celebration
+    startButton.addEventListener('click', () => {
+      startScreen.style.display = 'none';
+      playMusic();
+      launchConfetti();
+      startSparkles();
+      createBalloons();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+
+    // Music play control: only twice
+    function playMusic() {
+      if (musicPlayCount < 2) {
+        music.play().catch(err => console.log('Autoplay blocked:', err));
+        musicPlayCount++;
+      }
+    }
+
+    // Confetti logic
+    function launchConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      confettiPieces = [];
+
+      for (let i = 0; i < 100; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+          r: Math.random() * 6 + 4,
+          d: Math.random() * 20 + 10,
+          color: `hsl(${Math.random() * 360}, 100%, 75%)`
+        });
+      }
+
+      function draw() {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        for (const p of confettiPieces) {
+          confettiCtx.beginPath();
+          confettiCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2, false);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.fill();
+        }
+        update();
+        confettiAnimationId = requestAnimationFrame(draw);
+      }
+
+      function update() {
+        for (const p of confettiPieces) {
+          p.y += Math.cos(p.d) + 1 + p.r / 2;
+          if (p.y > confettiCanvas.height) {
+            p.y = -10;
+            p.x = Math.random() * confettiCanvas.width;
+          }
+        }
+      }
+
+      draw();
+    }
+
+    // Sparkles
+    function startSparkles() {
+      setInterval(() => {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.top = `${Math.random() * window.innerHeight}px`;
+        sparkle.style.left = `${Math.random() * window.innerWidth}px`;
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1000);
+      }, 150);
+    }
+
+    // Cake popup
+    showCakeBtn.addEventListener('click', () => {
+      showMessage('🎂 Enjoy your delicious cake!');
+      cakePopup.style.display = 'block';
+    });
+
+    cakePopupClose.addEventListener('click', () => {
+      cakePopup.style.display = 'none';
+    });
+
+    // Message show animation
+    function showMessage(msg) {
+      gifMessage.textContent = msg;
+      gifMessage.style.opacity = 0;
+      gifMessage.style.transform = 'scale(0.8)';
+      gifMessage.style.transition = 'all 0.4s ease';
+      setTimeout(() => {
+        gifMessage.style.opacity = 1;
+        gifMessage.style.transform = 'scale(1.1)';
+      }, 100);
+      setTimeout(() => {
+        gifMessage.style.transform = 'scale(1)';
+      }, 500);
+    }
+
+    // Balloons
+    function createBalloons() {
+      // Create 5 balloons floating
+      for (let i = 0; i < 5; i++) {
+        const balloon = document.createElement('div');
+        balloon.classList.add('balloon');
+        balloonContainer.appendChild(balloon);
+      }
+    }
+
+    // Send Wish in balloon
+    sendWishBtn.addEventListener('click', () => {
+      const wishText = wishInput.value.trim();
+      if (!wishText) return alert('Please enter a wish!');
+      wishInput.value = '';
+      createWishBalloon(wishText);
+    });
+
+    function createWishBalloon(text) {
+      const wishBalloon = document.createElement('div');
+      wishBalloon.classList.add('balloon-wish');
+      wishBalloon.textContent = text;
+      document.body.appendChild(wishBalloon);
+
+      wishBalloon.addEventListener('animationend', () => {
+        wishBalloon.remove();
+      });
+    }
+
+    // Cake Builder
+    let cakeLayers = [];
+
+    cakeOptions.addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON') {
+        const layer = e.target.getAttribute('data-layer');
+        if (layer) {
+          addCakeLayer(layer);
+        }
+      }
+    });
+
+    clearCakeBtn.addEventListener('click', () => {
+      cakeLayers = [];
+      renderCake();
+    });
+
+    function addCakeLayer(type) {
+      cakeLayers.push(type);
+      renderCake();
+    }
+
+    function renderCake() {
+      cakeBuilder.innerHTML = '';
+      // Render from bottom up so last added is top layer visually
+      for (let i = cakeLayers.length - 1; i >= 0; i--) {
+        const div = document.createElement('div');
+        div.classList.add('cake-layer', cakeLayers[i]);
+        cakeBuilder.appendChild(div);
+      }
+    }
+
+    // Countdown Timer and Time elapsed
+    function updateCountdown() {
+      const now = new Date();
+      let diff = birthdayDate - now;
+
+      if (diff > 0) {
+        // Countdown
+        let hrs = Math.floor(diff / (1000 * 60 * 60));
+        let mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        let secs = Math.floor((diff % (1000 * 60)) / 1000);
+        countdownTimer.textContent = `Countdown to Birthday: ${hrs}h ${mins}m ${secs}s`;
+      } else {
+        // Time elapsed
+        diff = Math.abs(diff);
+        let hrs = Math.floor(diff / (1000 * 60 * 60));
+        let mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        let secs = Math.floor((diff % (1000 * 60)) / 1000);
+        countdownTimer.textContent = `Birthday was ${hrs}h ${mins}m ${secs}s ago. Happy Birthday! 🎉`;
+      }
+    }
+
+    // Dark Mode Toggle
+    nightToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+    });
+
+    // Touch trail effect (for phones)
+    document.body.addEventListener('touchmove', (e) => {
+      for (const touch of e.touches) {
+        createSparkleAt(touch.clientX, touch.clientY);
+      }
+    });
+
+    // Mouse trail effect
+    document.body.addEventListener('mousemove', (e) => {
+      createSparkleAt(e.clientX, e.clientY);
+    });
+
+    function createSparkleAt(x, y) {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      sparkle.style.top = `${y}px`;
+      sparkle.style.left = `${x}px`;
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 800);
+    }
+
+  </script>
+</body>
+</html>
